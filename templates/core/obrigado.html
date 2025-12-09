@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Obrigado! - Casamento Laisla & Marcus</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Raleway:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body class="thank-you-page">
+    <!-- Confetes minimalistas -->
+    <div class="confetti"></div>
+
+    <div class="container">
+        <!-- Cabeçalho de celebração -->
+        <div class="celebration-header">
+            <div class="hearts">
+                <i class="fas fa-heart"></i>
+                <i class="fas fa-heart"></i>
+                <i class="fas fa-heart"></i>
+            </div>
+            
+            <h1>Obrigado por confirmar!</h1>
+            <p class="couple">Laisla <i class="fas fa-heart"></i> Marcus</p>
+        </div>
+
+        <!-- Mensagem de confirmação -->
+        <div class="confirmation-message">
+            <div class="check-icon">
+                <i class="fas fa-check-circle"></i>
+            </div>
+            
+            <h2>Presença confirmada com sucesso!</h2>
+            <p class="sub-message">Estamos muito felizes por você fazer parte do nosso dia especial!</p>
+        </div>
+
+        <!-- Detalhes do evento -->
+        <div class="event-details">
+            <div class="detail-section">
+                <h3><i class="fas fa-calendar-day"></i> Data e Hora</h3>
+                <div class="detail-box">
+                    <p>24 de Janeiro de 2026</p>
+                    <p>Às 17:00 horas</p>
+                </div>
+            </div>
+
+            <div class="detail-section">
+                <h3><i class="fas fa-church"></i> Cerimônia</h3>
+                <div class="detail-box">
+                    <p><strong>Igreja Matriz de Uiraúna</strong></p>
+                    <p>Traje: Social</p>
+                </div>
+            </div>
+
+            <div class="detail-section">
+                <h3><i class="fas fa-glass-cheers"></i> Celebração</h3>
+                <div class="detail-box">
+                    <p><strong>Área de Lazer do UTC</strong></p>
+                    <p>Festa após a cerimônia</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Lista de presentes -->
+        <div>
+            <h3><i class="fas fa-gift"></i> Lista de Presentes</h3>
+            <div class="gifts-box">
+                <div class="store">
+                    <p class="store-name">Loja Aquarella</p>
+                    <p class="store-address">Rua José Barbosa, nº 108, centro, Uiraúna - PB</p>
+                </div>
+                <div class="store">
+                    <p class="store-name">Akysom Magazine</p>
+                    <p class="store-address">Rua Capitão Israel, 334, centro, Uiraúna - PB</p>
+                </div>
+                <p class="gift-note">Sua presença já é o melhor presente! ❤️</p>
+            </div>
+        </div>
+
+        <!-- Contador regressivo -->
+        <div class="countdown-section">
+            <h3><i class="fas fa-hourglass-half"></i> Contagem Regressiva</h3>
+            <div class="countdown-timer">
+                <div class="time-unit">
+                    <span id="days">000</span>
+                    <small>dias</small>
+                </div>
+                <div class="separator">:</div>
+                <div class="time-unit">
+                    <span id="hours">00</span>
+                    <small>horas</small>
+                </div>
+                <div class="separator">:</div>
+                <div class="time-unit">
+                    <span id="minutes">00</span>
+                    <small>min</small>
+                </div>
+                <div class="separator">:</div>
+                <div class="time-unit">
+                    <span id="seconds">00</span>
+                    <small>seg</small>
+                </div>
+            </div>
+            <p class="countdown-message">Mal podemos esperar para celebrar com você!</p>
+        </div>
+
+        <!-- Botões de ação -->
+        <div class="action-buttons">
+            <a href="{% url 'index' %}" class="btn-back">
+                <i class="fas fa-redo"></i> Voltar ao convite
+            </a>
+            
+            <button class="btn-print" onclick="window.print()">
+                <i class="fas fa-print"></i> Imprimir confirmação
+            </button>
+        </div>
+
+        <!-- Frase final -->
+        <div class="final-message">
+            <p>"Contamos com sua presença para tornar este dia ainda mais especial."</p>
+            <div class="signature">
+                <p>Com amor,</p>
+                <p class="names">Laisla & Marcus</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Contador regressivo para a página de obrigado
+        function updateCountdown() {
+            const weddingDate = new Date('2026-01-24T17:00:00').getTime();
+            const now = new Date().getTime();
+            const timeLeft = weddingDate - now;
+            
+            const days = Math.floor(timeLeft / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((timeLeft % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((timeLeft % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((timeLeft % (1000 * 60)) / 1000);
+            
+            document.getElementById('days').textContent = days.toString().padStart(3, '0');
+            document.getElementById('hours').textContent = hours.toString().padStart(2, '0');
+            document.getElementById('minutes').textContent = minutes.toString().padStart(2, '0');
+            document.getElementById('seconds').textContent = seconds.toString().padStart(2, '0');
+        }
+        
+        // Atualizar a cada segundo
+        setInterval(updateCountdown, 1000);
+        updateCountdown();
+        
+        // Criar confetes simples
+        function createConfetti() {
+            const confettiContainer = document.querySelector('.confetti');
+            const colors = ['#ff6b6b', '#4ecdc4', '#ffd166', '#ff9ff3'];
+            
+            for (let i = 0; i < 30; i++) {
+                const confetti = document.createElement('div');
+                confetti.style.position = 'fixed';
+                confetti.style.width = '8px';
+                confetti.style.height = '8px';
+                confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                confetti.style.borderRadius = '50%';
+                confetti.style.left = Math.random() * 100 + 'vw';
+                confetti.style.top = '-10px';
+                confetti.style.zIndex = '-1';
+                confetti.style.pointerEvents = 'none';
+                confetti.style.animation = `fall ${Math.random() * 3 + 1.5}s linear forwards`;
+                confetti.style.animationDelay = Math.random() * 1 + 's';
+                
+                confettiContainer.appendChild(confetti);
+                
+                // Remover após animação
+                setTimeout(() => {
+                    confetti.remove();
+                }, 5000);
+            }
+        }
+        
+        // Adicionar animação de queda
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes fall {
+                to {
+                    transform: translateY(100vh) rotate(180deg);
+                    opacity: 0;
+                }
+            }
+        `;
+        document.head.appendChild(style);
+        
+        // Criar confetes quando a página carregar
+        document.addEventListener('DOMContentLoaded', createConfetti);
+    </script>
+</body>
+</html>

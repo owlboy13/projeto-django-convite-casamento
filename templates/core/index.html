@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Casamento Laisla & Marcus</title>
+    <link rel="stylesheet" href="static/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Raleway:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Corações flutuantes minimalistas -->
+    <div class="floating-hearts">
+        <div>🌿</div>
+        <div>🌿</div>
+    </div>
+
+    <div class="container">
+        <!-- Cabeçalho minimalista -->
+        <div class="header">
+            <h1>Laisla <span class="heart">&</span> Marcus</h1>
+            <p class="subtitle">Convidamos para nosso casamento</p>
+        </div>
+
+        <!-- Frase romântica -->
+        <div class="love-quote">
+            <p>"O destino nos uniu, o amor nos fortaleceu e agora celebramos a promessa de sermos um só."</p>
+        </div>
+
+        <!-- Data e hora destacada -->
+        <div class="date-time">
+            <div class="date">
+                <i class="fas fa-calendar-alt"></i>
+                <span>24 de Janeiro de 2026</span>
+            </div>
+            <div class="time">
+                <i class="fas fa-clock"></i>
+                <span>17:00 horas</span>
+            </div>
+        </div>
+
+        <!-- Confirmação de presença (foco principal) -->
+        <div class="confirmation">
+            <div class="question">
+                <h2>Você aceita ser nosso convidado?</h2>
+                <p class="hint">Sua presença é muito importante para nós!</p>
+            </div>
+            
+            <div class="buttons-container">
+                <a href="{% url 'obrigado' %}" class="btn-yes">
+                    <i class="fas fa-heart"></i>
+                    <span>Sim, estarei lá!</span>
+                </a>
+                
+                <button class="btn-no" id="btnNo">
+                    <i class="fas fa-times"></i>
+                    <span>Não poderei ir</span>
+                </button>
+            </div>
+
+            <!-- Mensagem divertida -->
+            <div class="funny-message" id="funnyMessage">
+                <i class="fas fa-smile-wink"></i>
+                <p>Ei! O botão está com vergonha! 😊</p>
+            </div>
+
+            <!-- Contador de tentativas -->
+            <div class="counter">
+                <p>Tentativas de recusar: <span id="attempts">0</span></p>
+                <div class="progress">
+                    <div class="progress-bar" id="progressBar"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="static/js/script.js"></script>
+</body>
+</html>
